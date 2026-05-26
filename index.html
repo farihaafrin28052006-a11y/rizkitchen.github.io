@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ritz Kitchen — Where Culinary Excellence Meets Elegance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8d08a;
+    --dark: #0e0e0e;
+    --dark2: #1a1612;
+    --cream: #f5f0e8;
+    --cream2: #ede7d9;
+    --text: #2c2418;
+    --muted: #8a7a68;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: rgba(14,14,14,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.18);
+    transition: padding 0.3s;
+  }
+  nav.scrolled { padding: 0.9rem 4rem; }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 300; letter-spacing: 0.14em;
+    color: var(--gold); text-decoration: none;
+  }
+  .nav-logo span { font-style: italic; }
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--dark); background: var(--gold);
+    padding: 0.6rem 1.5rem; text-decoration: none;
+    transition: background 0.25s, color 0.25s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+  .nav-burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .nav-burger span { width: 24px; height: 1px; background: var(--white); display: block; }
+
+  /* ── HERO ── */
+  #hero {
+    height: 100vh; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; background: var(--dark);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600') center/cover;
+    opacity: 0.45;
+    animation: slowZoom 18s ease-in-out infinite alternate;
+  }
+  @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(14,14,14,0.2) 0%, rgba(14,14,14,0.65) 100%);
+  }
+  .hero-content {
+    position: relative; text-align: center; padding: 0 1.5rem;
+    opacity: 0; animation: fadeUp 1.2s 0.4s forwards;
+  }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(32px); } to { opacity:1; transform:translateY(0); } }
+  .hero-pre {
+    font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 6.5rem); font-weight: 300; line-height: 1.08;
+    color: var(--white); margin-bottom: 1.4rem;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-sub {
+    font-size: 0.95rem; font-weight: 300; letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.7); margin-bottom: 2.8rem;
+  }
+  .hero-btns { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--dark);
+    padding: 0.95rem 2.8rem; text-decoration: none;
+    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    transition: background 0.25s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.45); color: var(--white);
+    padding: 0.95rem 2.8rem; text-decoration: none;
+    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    transition: border-color 0.25s, background 0.25s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.1); transform: translateY(-2px); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(255,255,255,0.5); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  }
+  .hero-scroll-line {
+    width: 1px; height: 40px; background: var(--gold);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100% { opacity:0.3; height:30px; } 50% { opacity:1; height:50px; } }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 7rem 2rem; }
+  .section-label {
+    font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem; display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 300; line-height: 1.2;
+    color: var(--text); margin-bottom: 1.2rem;
+  }
+  .section-sub {
+    font-size: 0.95rem; font-weight: 300; color: var(--muted);
+    max-width: 520px; line-height: 1.7;
+  }
+  .container { max-width: 1140px; margin: 0 auto; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .about-img-wrap { position: relative; }
+  .about-img {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover;
+    display: block;
+  }
+  .about-img-accent {
+    position: absolute; bottom: -2rem; right: -2rem;
+    width: 55%; aspect-ratio: 1; object-fit: cover;
+    border: 6px solid var(--white);
+  }
+  .about-text { padding-right: 1rem; }
+  .about-features { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.4rem; }
+  .about-feature h4 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600;
+    margin-bottom: 0.35rem; color: var(--text);
+  }
+  .about-feature p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+  .divider {
+    width: 48px; height: 1px; background: var(--gold);
+    margin: 1.5rem 0;
+  }
+
+  /* ── MENU ── */
+  #menu { background: var(--cream); }
+  .menu-head { text-align: center; margin-bottom: 4rem; }
+  .menu-head .section-sub { margin: 0 auto; }
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2px;
+  }
+  .menu-card {
+    background: var(--white); overflow: hidden; position: relative;
+    transition: transform 0.3s;
+    display: flex; flex-direction: column;
+  }
+  .menu-card:hover { transform: translateY(-6px); }
+  .menu-card-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .menu-card-body { padding: 1.8rem; flex: 1; display: flex; flex-direction: column; }
+  .menu-card-price {
+    font-size: 0.8rem; color: var(--gold); letter-spacing: 0.1em;
+    margin-bottom: 0.5rem; font-weight: 500;
+  }
+  .menu-card h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.4rem;
+    font-weight: 400; margin-bottom: 0.8rem;
+  }
+  .menu-card p {
+    font-size: 0.85rem; color: var(--muted); line-height: 1.65; font-weight: 300; flex: 1;
+  }
+  .menu-card-btn {
+    margin-top: 1.4rem; align-self: flex-start;
+    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px; transition: color 0.2s;
+  }
+  .menu-card-btn:hover { color: var(--text); border-color: var(--text); }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--dark2); padding: 7rem 0; }
+  #gallery .container { padding: 0 2rem; }
+  #gallery .section-title { color: var(--cream); }
+  #gallery .section-sub { color: rgba(245,240,232,0.55); }
+  .gallery-head { text-align: center; margin-bottom: 4rem; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 3px;
+  }
+  .gallery-item {
+    overflow: hidden; cursor: pointer; position: relative;
+  }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.6s ease, filter 0.4s;
+    filter: brightness(0.88);
+  }
+  .gallery-item:hover img { transform: scale(1.05); filter: brightness(1); }
+  .gallery-item:first-child { grid-row: span 2; min-height: 520px; }
+  .gallery-item:not(:first-child) { min-height: 255px; }
+  .gallery-overlay {
+    position: absolute; inset: 0; background: rgba(201,168,76,0); display: flex;
+    align-items: center; justify-content: center;
+    transition: background 0.4s;
+    pointer-events: none;
+  }
+  .gallery-overlay span {
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: rgba(255,255,255,0); transition: color 0.4s; font-weight: 400;
+  }
+  .gallery-item:hover .gallery-overlay { background: rgba(201,168,76,0.15); }
+  .gallery-item:hover .gallery-overlay span { color: var(--white); }
+
+  /* ── RESERVATIONS ── */
+  #reservations { background: var(--cream2); }
+  .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .res-img {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block;
+  }
+  .res-form-wrap { padding-top: 1rem; }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-group label {
+    display: block; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.6rem;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.9rem 1.1rem;
+    background: var(--white); border: 1px solid rgba(139,122,104,0.22);
+    font-family: 'Jost', sans-serif; font-size: 0.88rem; font-weight: 300;
+    color: var(--text); outline: none;
+    transition: border-color 0.25s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group textarea { height: 110px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-note { font-size: 0.78rem; color: var(--muted); margin-bottom: 2rem; font-weight: 300; }
+
+  /* ── EVENTS ── */
+  #events { background: var(--white); }
+  .events-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .event-card {
+    background: var(--cream); padding: 2.2rem; border-left: 3px solid var(--gold);
+    margin-bottom: 1.4rem;
+  }
+  .event-card h4 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.2rem;
+    font-weight: 400; margin-bottom: 0.5rem;
+  }
+  .event-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.55);
+    padding: 5rem 2rem 2.5rem;
+  }
+  .footer-grid {
+    max-width: 1140px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand .nav-logo { display: inline-block; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; font-weight: 300; max-width: 280px; }
+  .footer-col h5 {
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-col ul li a {
+    font-size: 0.85rem; color: rgba(255,255,255,0.5); text-decoration: none;
+    font-weight: 300; transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-bottom {
+    max-width: 1140px; margin: 2rem auto 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem;
+  }
+
+  /* ── LIGHTBOX ── */
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.93); z-index: 999;
+    display: none; align-items: center; justify-content: center;
+  }
+  .lightbox.active { display: flex; }
+  .lightbox img { max-width: 90vw; max-height: 88vh; object-fit: contain; }
+  .lightbox-close {
+    position: absolute; top: 1.5rem; right: 2rem;
+    font-size: 2rem; color: var(--white); cursor: pointer; opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .lightbox-close:hover { opacity: 1; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s, transform 0.7s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    nav.scrolled { padding: 0.8rem 1.5rem; }
+    .nav-links, .nav-cta { display: none; }
+    .nav-burger { display: flex; }
+    .about-grid, .res-grid, .events-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-img-accent { display: none; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:first-child { grid-row: auto; min-height: 220px; }
+    .gallery-item:not(:first-child) { min-height: 180px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    section { padding: 4.5rem 1.2rem; }
+  }
+  @media (max-width: 560px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">The Ritz <span>Kitchen</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#reservations">Reservations</a></li>
+  </ul>
+  <a href="#reservations" class="nav-cta">Reserve a Table</a>
+  <div class="nav-burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-pre">Est. 2018 · Fine Dining</p>
+    <h1 class="hero-title">Experience<br><em>Culinary Excellence</em><br>at The Ritz Kitchen</h1>
+    <p class="hero-sub">Where every plate tells a story of passion, precision, and elegance</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">Explore Our Menu</a>
+      <a href="#reservations" class="btn-outline">Book a Table</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img class="about-img"
+          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800"
+          alt="Elegant dining at The Ritz Kitchen">
+        <img class="about-img-accent"
+          src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=500"
+          alt="Chef preparing a dish">
+      </div>
+      <div class="about-text reveal" style="transition-delay:0.15s">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">Our Culinary Journey</h2>
+        <div class="divider"></div>
+        <p class="section-sub">Crafting unforgettable dining experiences since our inception. The Ritz Kitchen was born from a passion for fine dining and a commitment to quality, bringing together the freshest ingredients with innovative culinary techniques.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <h4>Founding Vision</h4>
+            <p>We believe that a meal is more than sustenance — it is an experience to be savoured, shared, and remembered long after the last bite.</p>
+          </div>
+          <div class="about-feature">
+            <h4>Our Evolution</h4>
+            <p>Over the years, we have evolved into a beloved dining destination known for our exquisite dishes and unparalleled service that reflects our dedication to hospitality.</p>
+          </div>
+          <div class="about-feature">
+            <h4>Our Team</h4>
+            <p>Our brigade of chefs draws inspiration from global culinary traditions, reinterpreting classic techniques with modern artistry and seasonal produce.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="menu-head reveal">
+      <span class="section-label">Culinary Offerings</span>
+      <h2 class="section-title">Taste the Elegance</h2>
+      <p class="section-sub">Discover a selection of dishes crafted with passion and precision, using only the finest seasonal ingredients.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card reveal">
+        <img class="menu-card-img"
+          src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600"
+          alt="Grilled Salmon">
+        <div class="menu-card-body">
+          <p class="menu-card-price">$30.00</p>
+          <h3>Grilled Salmon</h3>
+          <p>Our fresh salmon is expertly grilled to perfection, served with a side of seasonal vegetables and a zesty lemon butter sauce — a dish that embodies both health and flavour.</p>
+          <a href="#reservations" class="menu-card-btn">Reserve to Taste →</a>
+        </div>
+      </div>
+      <div class="menu-card reveal" style="transition-delay:0.1s">
+        <img class="menu-card-img"
+          src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600"
+          alt="Truffle Risotto">
+        <div class="menu-card-body">
+          <p class="menu-card-price">$22.00</p>
+          <h3>Truffle Risotto</h3>
+          <p>This creamy risotto is enriched with the earthy flavours of truffles and finished with a sprinkle of aged Parmesan. Each bite is a luxurious experience for the palate.</p>
+          <a href="#reservations" class="menu-card-btn">Reserve to Taste →</a>
+        </div>
+      </div>
+      <div class="menu-card reveal" style="transition-delay:0.2s">
+        <img class="menu-card-img"
+          src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600"
+          alt="Seasonal Tasting Plate">
+        <div class="menu-card-body">
+          <p class="menu-card-price">$45.00</p>
+          <h3>Seasonal Tasting Plate</h3>
+          <p>A chef's curated selection of small plates that showcase the finest produce of the season — an ever-changing canvas of flavour, texture, and artistry.</p>
+          <a href="#reservations" class="menu-card-btn">Reserve to Taste →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-head reveal">
+      <span class="section-label" style="color:var(--gold)">Visual Journey</span>
+      <h2 class="section-title">Explore Our Gallery</h2>
+      <p class="section-sub">A visual journey through the elegance of The Ritz Kitchen.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=800" alt="Dining Room">
+        <div class="gallery-overlay"><span>View</span></div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:0.1s" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600" alt="Fine Dining">
+        <div class="gallery-overlay"><span>View</span></div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:0.15s" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600" alt="Restaurant Ambiance">
+        <div class="gallery-overlay"><span>View</span></div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:0.2s" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1481833761820-0509d3217039?w=600" alt="Bar & Lounge">
+        <div class="gallery-overlay"><span>View</span></div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:0.25s" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=600" alt="Chef at Work">
+        <div class="gallery-overlay"><span>View</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATIONS -->
+<section id="reservations">
+  <div class="container">
+    <div class="res-grid">
+      <div class="reveal">
+        <img class="res-img"
+          src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=800"
+          alt="Reserved table">
+      </div>
+      <div class="res-form-wrap reveal" style="transition-delay:0.15s">
+        <span class="section-label">Book a Table</span>
+        <h2 class="section-title">Reserve Your Experience</h2>
+        <div class="divider"></div>
+        <p class="section-sub" style="margin-bottom:2.5rem">Indulge in an exquisite dining experience at The Ritz Kitchen. Secure your table with just a few clicks.</p>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your name">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" placeholder="+44 000 000 0000">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date">
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <input type="time">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Guests</label>
+            <select>
+              <option>1 guest</option>
+              <option>2 guests</option>
+              <option>3 guests</option>
+              <option>4 guests</option>
+              <option>5+ guests</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Occasion</label>
+            <select>
+              <option>Dining</option>
+              <option>Birthday</option>
+              <option>Anniversary</option>
+              <option>Business</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea placeholder="Dietary requirements, seating preferences…"></textarea>
+        </div>
+        <p class="form-note">Reservations confirmed within 24 hours by email. Event timezone: GMT+00:00</p>
+        <a href="#" class="btn-primary" onclick="handleReservation(event)">Book Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="container">
+    <div class="events-grid">
+      <div class="reveal">
+        <span class="section-label">Private Events</span>
+        <h2 class="section-title">Host Your Special Event</h2>
+        <div class="divider"></div>
+        <p class="section-sub">Make your celebrations memorable with us at The Ritz Kitchen. From intimate gatherings to grand celebrations, we tailor every detail to your vision.</p>
+        <div style="margin-top:2.5rem">
+          <a href="#reservations" class="btn-primary">Enquire Now</a>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.15s">
+        <div class="event-card">
+          <h4>Customised Event Packages</h4>
+          <p>We offer tailored packages for private events, ensuring every detail meets your needs — from intimate gatherings to grand celebrations.</p>
+        </div>
+        <div class="event-card">
+          <h4>Dedicated Event Coordinator</h4>
+          <p>Our experienced event team will work closely with you to craft a seamless and unforgettable celebration, handling every element with precision.</p>
+        </div>
+        <div class="event-card">
+          <h4>Bespoke Menus</h4>
+          <p>Work with our head chef to design a personalised menu that reflects your tastes and dietary requirements, with wine pairing on request.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#hero" class="nav-logo">The Ritz <span>Kitchen</span></a>
+      <p>Where culinary excellence meets elegance. Fine dining crafted with passion, served with grace.</p>
+      <div class="divider" style="margin-top:1.5rem; background:rgba(201,168,76,0.4)"></div>
+      <p style="margin-top:1rem; font-size:0.8rem">123 Mayfair Lane, London W1K 4AB<br>+44 20 7946 0123 · hello@ritzkitchen.com</p>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#events">Private Events</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Reserve</h5>
+      <ul>
+        <li><a href="#reservations">Book a Table</a></li>
+        <li><a href="#events">Private Dining</a></li>
+        <li><a href="#">Gift Vouchers</a></li>
+        <li><a href="#">Wine List</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Opening Hours</h5>
+      <ul>
+        <li><a href="#">Mon–Fri: 12pm–11pm</a></li>
+        <li><a href="#">Saturday: 11am–11pm</a></li>
+        <li><a href="#">Sunday: 11am–9pm</a></li>
+        <li><a href="#">Kitchen closes 30 min early</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 The Ritz Kitchen. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Service</span>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close">✕</span>
+  <img id="lightboxImg" src="" alt="Gallery image">
+</div>
+
+<script>
+  // Nav shrink on scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Gallery lightbox
+  function openLightbox(el) {
+    const src = el.querySelector('img').src;
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('active');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  // Reservation
+  function handleReservation(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = 'Booking Confirmed ✓';
+    btn.style.background = '#3a7c5a';
+    setTimeout(() => { btn.textContent = 'Book Now'; btn.style.background = ''; }, 3000);
+  }
+
+  // Mobile nav toggle
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    const cta = document.querySelector('.nav-cta');
+    const open = links.style.display === 'flex';
+    links.style.cssText = open ? '' : 'display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(14,14,14,0.97);padding:1.5rem 2rem;gap:1.2rem;';
+    cta.style.cssText = open ? '' : 'display:block;margin:0.5rem 2rem 1.5rem;';
+  }
+</script>
+</body>
+</html>
